@@ -1,6 +1,6 @@
 ---
 title: "The Relationship Between Qualifying Performance and Race Results: A Case Study of Max Verstappen"
-format: docx 
+format: html
 editor: visual
 execute: 
   echo: false
