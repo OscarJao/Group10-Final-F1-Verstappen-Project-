@@ -1,6 +1,6 @@
 ---
 title: "The Relationship Between Qualifying Performance and Race Results: A Case Study of Max Verstappen"
-format: docx
+format: docx 
 editor: visual
 execute: 
   echo: false
@@ -17,7 +17,7 @@ The study also investigates the effectiveness of pole positions by calculating t
 ```{r}
 #| include: false
 
-data <- read.csv("C:/Users/user/Downloads/Max 1.csv")
+data <- read.csv("Max 1.csv")
 data <- data[,1:4]
 head(data)
 ```
