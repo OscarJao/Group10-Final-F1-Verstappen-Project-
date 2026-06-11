@@ -1,0 +1,120 @@
+---
+title: "The Relationship Between Qualifying Performance and Race Results: A Case Study of Max Verstappen"
+format: docx
+editor: visual
+execute: 
+  echo: false
+---
+
+## Introduction
+
+In Formula One, qualifying performance is often considered an important factor in determining race results. Starting from a better grid position can provide drivers with strategic advantages, reduce the risk of incidents in traffic, and increase their chances of achieving a strong finish.
+
+This project focuses on Max Verstappen's Formula One performances from 2021 to 2025. The purpose of this study is to examine the relationship between qualifying position and race result. By analyzing race data, including qualifying positions, finishing positions, pole positions, and victories, this project aims to determine whether strong qualifying performances contribute to better race outcomes.
+
+The study also investigates the effectiveness of pole positions by calculating the Pole-to-Win rate and comparing victories achieved from pole position and non-pole positions. Through descriptive statistics, correlation analysis, and linear regression, this project provides insights into the importance of qualifying performance in Formula One racing.
+
+```{r}
+#| include: false
+
+data <- read.csv("C:/Users/user/Downloads/Max 1.csv")
+data <- data[,1:4]
+head(data)
+```
+
+```{r}
+#| include: false
+
+str(data)
+summary(data)
+sum(is.na(data$Race.Result))
+data2<-na.omit(data)
+nrow(data2)
+data2$PositionChange<-data2$Qualifying-data2$Race.Result
+mean(data2$Qualifying)
+mean(data2$Race.Result)
+mean(data2$PositionChange)
+total_pole<-sum(data2$Qualifying==1)
+total_win<-sum(data2$Race.Result==1)
+pole_win<-sum(data2$Qualifying==1& data2$Race.Result==1)
+non_pole_win<-sum(data2$Qualifying!=1& data2$Race.Result==1)
+total_pole
+total_win
+pole_win
+non_pole_win
+pole_win_rate<- pole_win/total_pole
+pole_win_rate
+pole_win_rate*100
+non_pole_win_rate<-non_pole_win/total_win
+non_pole_win_rate
+non_pole_win_rate*100
+cor(data2$Qualifying,data2$Race.Result)
+
+model<-lm(Race.Result~ Qualifying,data=data2)
+summary(model)
+```
+
+```{r}
+#| include:  false
+
+plot(data2$Qualifying,data2$Race.Result, main="Qualifying vs Race Result", xlab="Qualifying Position", ylab="Race Result")
+```
+
+```{r}
+#| include:  false
+ 
+model<-lm(Race.Result~ Qualifying,data=data2)
+summary(model)
+```
+
+```{r}
+#| fig-width: 14
+#| fig-height: 9
+
+plot(data2$Qualifying,data2$Race.Result, main="Qualifying vs Race Result", xlab = "Qualifying Position", ylab="Race Result")
+abline(model,lwd=2)
+```
+
+```{r}
+#| include: false
+
+pole_year<-aggregate(Qualifying~ Year, data=data2, FUN=function(x)sum(x==1))
+pole_year
+win_year<- aggregate(Race.Result~Year, data=data2, FUN = function(x)sum(x==1))
+win_year
+year_summary<-merge(pole_year, win_year, by= "Year")
+names(year_summary)<-c("Year", "Poles", "Wins")
+year_summary
+```
+
+```{r}
+#| include:  false
+
+barplot(t(as.matrix(year_summary[,c("Poles", "Wins")])),beside = TRUE, names.arg = year_summary$Year, legend= c("Poles","Wins"), main = "Poles and Wins by Year", xlab = "Year", ylab = "Count")
+```
+
+```{r}
+#| include: false
+
+aggregate(Race.Result~Qualifying, data=data2, mean)
+avg_finish<- aggregate(Race.Result~Qualifying, data=data2, mean)
+```
+
+```{r}
+#| fig-width: 14
+#| fig-height: 9
+
+plot(avg_finish$Qualifying,avg_finish$Race.Result, type = "b", pch=19, xlab = "Qualifying Position", ylab = "Average Finish Position", main = "Average Finish by Starting Position")
+```
+
+## Conclusion
+
+The descriptive statistics showed that Verstappen's average qualifying position was 2.96, while his average finishing position was 2.27. This indicates that he consistently started near the front of the grid and was often able to improve his position during the race.
+
+The Pole-to-Win analysis revealed that Verstappen achieved 47 pole positions and converted 39 of them into victories, resulting in a Pole-to-Win rate of 82.98%. This demonstrates the advantage of starting from pole position in Formula One.
+
+However, pole position was not required for victory. Verstappen also recorded 23 wins when he did not start from pole, showing that race pace, driving skill, and team strategy can help overcome less favorable starting positions.
+
+The correlation coefficient of 0.301 and the statistically significant regression result (p = 0.0016) indicate a positive relationship between qualifying position and race outcome. Although qualifying position alone explains only a small portion of race performance, it remains an important predictor.
+
+Overall, the results suggest that strong qualifying performances generally improve the chances of achieving better race results. At the same time, Verstappen's success from non-pole positions shows that race performance and strategy are also important factors in Formula One success.
